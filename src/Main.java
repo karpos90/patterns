@@ -2,8 +2,6 @@ import adapter.Client;
 import adapter.CodeAdapter;
 import adapter.OldCodeService;
 import builder.Car;
-import builder.CarBuilder;
-import builder.CarBuilderImpl;
 import chainofresponsibility.AutoResponder;
 import chainofresponsibility.Handler;
 import chainofresponsibility.Operator;
@@ -22,9 +20,15 @@ public class Main {
         /**
          * Паттерн Билдер
          */
-        System.out.println("=== Паттерн Билдер===");
-        CarBuilder carBuilder = new CarBuilderImpl();
-        Car car = carBuilder.createCar();
+        Car.Builder builder = new Car.Builder();
+
+        Car car = builder.brand("Toyota")
+                .model("Camry")
+                .year(2022)
+                .color("Red")
+                .speed(200)
+                .build();
+
         System.out.println(car);
 
         /**
